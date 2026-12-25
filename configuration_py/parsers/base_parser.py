@@ -1,5 +1,4 @@
-class BaseConfigParser(object):
-
+class BaseConfigParser:
     @property
     def extensions(self):
         raise NotImplementedError
