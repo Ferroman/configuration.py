@@ -5,12 +5,12 @@ from configuration_py.parsers.json_parser import JSONParser
 
 class TestParseJSON(TestCase):
     def test_should_return_dict_of_parsed_yaml_content(self):
-        content = '''{ "development": {
+        content = """{ "development": {
                            "variable": true
                          }
                       }
-                  '''
-        expected_result = {'development': {'variable': True}}
+                  """
+        expected_result = {"development": {"variable": True}}
         actual_result = JSONParser().parse(content)
         self.assertDictEqual(expected_result, actual_result)
 

@@ -1,43 +1,25 @@
-all: quality complexity test complexity-report coverage-report
+.PHONY: all lint format test unittests acceptance-tests build help
 
-test: test-py ## Run tests
+all: lint test
 
-test-py: unittests acceptance-tests ## Run all Python tests
+lint: ## Check lint and formatting
+	uv run ruff check .
+	uv run ruff format --check .
 
-unittests: ## Run unit tests with coverage
-	python setup.py nosetests --with-xunit --with-coverage --cover-package=configuration_py --cover-inclusive
+format: ## Fix lint findings and reformat
+	uv run ruff check --fix .
+	uv run ruff format .
 
-acceptance-tests: ## Run acceptance tests with coverage
-	coverage run -a --source='configuration_py' -m behave --tags=~@skip --format=progress3 --junit ./configuration_py/tests/acceptance/
+test: unittests acceptance-tests ## Run all tests
 
-quality: quality-py ## Run code quality checks
+unittests: ## Run unit tests
+	uv run pytest
 
-quality-py:
-	pep8 . --format=pylint --max-line-length=140 --exclude=*/migrations/* --ignore=E121,E123,E24
-	pylint -f colorized configuration_py
+acceptance-tests: ## Run acceptance tests
+	uv run behave --tags=~@skip --format=progress configuration_py/tests/acceptance/
 
-deps-test: ## Install dependencies required to run tests
-	pip install -r test_requirements.txt
-
-complexity: ## Run code complexity checks
-	xenon . -bB -mA -aA
-
-reports: complexity-report tests-report coverage-report
-
-tests-report:
-	mkdir $(CIRCLE_TEST_REPORTS)/nosetests
-	mkdir $(CIRCLE_TEST_REPORTS)/behave
-	cp nosetests.xml $(CIRCLE_TEST_REPORTS)/nosetests/
-	cp -r reports/. $(CIRCLE_TEST_REPORTS)/behave/
-
-complexity-report: ## Generate code complexity reports
-	radon cc . -s
-	radon mi . -s
-
-coverage-report:
-	coverage report
-	coverage html -d $(CIRCLE_ARTIFACTS)/coverage
-	codecov
+build: ## Build sdist and wheel into dist/
+	uv build
 
 help:
-	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)

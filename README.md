@@ -1,9 +1,8 @@
-[![CodeClimate](http://img.shields.io/codeclimate/github/Ferroman/configuration.py.svg?style=flat)](https://codeclimate.com/github/Ferroman/configuration.py 
-"CodeClimate")
-[![tests](https://github.com/Ferroman/configuration.py/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/Ferroman/configuration.py/actions/workflows/tests.yml)
-[![Codecov](https://img.shields.io/codecov/c/github/Ferroman/configuration.py.svg)](https://codecov.io/gh/Ferroman/configuration.py)
-[![PyPI](https://img.shields.io/pypi/pyversions/configuration.py.svg)](https://pypi.python.org/pypi/configuration.py)
-[![license](https://img.shields.io/github/license/mashape/apistatus.svg)](https://github.com/Ferroman/configuration.py/blob/master/LICENSE)
+[![CI](https://github.com/Ferroman/configuration.py/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Ferroman/configuration.py/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/configuration.py.svg)](https://pypi.org/project/configuration.py/)
+[![Python versions](https://img.shields.io/pypi/pyversions/configuration.py.svg)](https://pypi.org/project/configuration.py/)
+[![License](https://img.shields.io/github/license/Ferroman/configuration.py.svg)](https://github.com/Ferroman/configuration.py/blob/master/LICENSE)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 # configuration.py: easy and flexible configuration management for python applications
 
@@ -13,6 +12,8 @@ from any supported formats.
 Configuration.py can be used to organize configs for any python applications. Taste better with [dotenv](https://github.com/theskumar/python-dotenv). 
 
 ## Installation
+
+Requires Python 3.11 or newer.
 
 > $ pip install configuration.py
 
@@ -49,7 +50,7 @@ You can also be more specific, which config should be loaded and from where:
 ```python
 from configuration_py import load
 
-config_dict = load('database', folder='./config/db')
+config_dict = load("database", folder="./config/db")
 ```
 
 You can set environment directly on load:
@@ -57,7 +58,7 @@ You can set environment directly on load:
 ```python
 from configuration_py import load
 
-config_dict = load(environment='test')
+config_dict = load(environment="test")
 ```
 
 Config could be generated using supported template language.  From the box you can use python string templates.
@@ -89,7 +90,7 @@ development:
 
 ## Supported formats
 
-* YAML by extensions `.yaml`, `.yml`
+* YAML by extensions `.yaml`, `.yml` (loaded with `yaml.safe_load`, so `!!python/...` tags are not allowed)
 * JSON by extensions `.json`
 * Python string templates by `.tmpl` and `.strtmpl` 
 
@@ -133,8 +134,9 @@ In `settings.py`:
 
 ```python
 from configuration_py import load
+
 ...
-DATABASES = load()['databases']
+DATABASES = load()["databases"]
 ```
 
 #### Middleware
@@ -142,9 +144,12 @@ DATABASES = load()['databases']
 Loading config in code:
 
 ```python
+from functools import reduce
+
 from configuration_py import load
+
 ...
-MIDDLEWARE_CLASSES = reduce(lambda x, item: x+item[1], sorted(load()['middleware'].items()), [])
+MIDDLEWARE_CLASSES = reduce(lambda x, item: x + item[1], sorted(load()["middleware"].items()), [])
 ```
 
 This will add extra middleware on development:
@@ -255,8 +260,9 @@ In `settings.py`:
 
 ```python
 from configuration_py import load
+
 ...
-CACHES = load()['cache']
+CACHES = load()["cache"]
 ```
 
 
@@ -341,25 +347,19 @@ Want to contribute? Great!
 5. Push to the branch: `git push origin my-new-feature`
 6. Submit a pull request :D
 
-## Testing
+## Development
 
-Project has two kind of tests: unit tests and acceptance tests. 
-To run unit tests project uses [nose](http://nose.readthedocs.io/en/latest/) (with optional [coverage](https://coverage.readthedocs.io/en/coverage-4.3.4/#)) and for acceptance tests - [behave](https://pythonhosted.org/behave/behave.html) and [sure](https://sure.readthedocs.io/en/latest/).
-To run tests install all of this tools and use appropriate CLI:
+The project uses [uv](https://docs.astral.sh/uv/). Unit tests run with [pytest](https://docs.pytest.org/),
+acceptance tests with [behave](https://behave.readthedocs.io/),
+lint and formatting with [ruff](https://docs.astral.sh/ruff/).
 
-> nosetests --with-coverage --cover-package=configuration_py
+> make lint
 
-> behave ./configuration_py/tests/acceptance/
+> make test
 
-Optionally it's possible to install dependencies and run tests via Makefile:
- 
-> make deps-test
+> make format
 
-> make test 
-
-For a full list of commands check
-
-> make help
+`make help` lists every command. CI runs `make lint` and `make test` on Python 3.11 to 3.15 for every pull request.
 
 ## License
 

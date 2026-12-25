@@ -71,3 +71,6 @@ ENV/
 # Spyder project settings
 .spyderproject
 
+
+# Virtual environment created by uv
+.venv/

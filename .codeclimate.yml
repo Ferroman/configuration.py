@@ -1,9 +1,0 @@
-engines:
-  radon:
-    enabled: true
-    config:
-      threshold: "B"
-
-ratings:
-  paths:
-    - "**.py"

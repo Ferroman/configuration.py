@@ -8,7 +8,7 @@ class TestParseYAML(TestCase):
         content = """ development:
                         variable: True
                   """
-        expected_result = {'development': {'variable': True}}
+        expected_result = {"development": {"variable": True}}
         actual_result = YAMLParser().parse(content)
         self.assertDictEqual(expected_result, actual_result)
 

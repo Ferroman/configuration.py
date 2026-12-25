@@ -1,24 +1,20 @@
 import os
 
-import parser_lookup
+from configuration_py import parser_lookup
 
-DEFAULT_CONFIGS_FOLDER = './config'
-DEV_SHORTCUTS_LIST = ['dev']
-PRODUCTION_SHORTCUTS_LIST = ['prod']
+DEFAULT_CONFIGS_FOLDER = "./config"
+DEV_SHORTCUTS_LIST = ["dev"]
+PRODUCTION_SHORTCUTS_LIST = ["prod"]
 
 
 def _generate_possible_config_file_names(config_name):
     supported_parser_extensions = list(parser_lookup.get_supported_extensions())
 
     for config_extension in supported_parser_extensions:
-        yield "{config_name}.{config_extension}".format(config_name=config_name, config_extension=config_extension)
+        yield f"{config_name}.{config_extension}"
 
         for parser_extension in supported_parser_extensions:
-            yield "{config_name}.{config_extension}.{parser_extension}".format(
-                config_name=config_name,
-                config_extension=config_extension,
-                parser_extension=parser_extension
-            )
+            yield f"{config_name}.{config_extension}.{parser_extension}"
 
 
 def _generate_possible_paths_to_config(config_name, config_folder):
@@ -39,14 +35,11 @@ def _get_path_to_config_file(config_name, config_folder):
     existed_paths = list(_find_existing_config_file(config_name, config_folder))
 
     if not existed_paths:
-        raise IOError("No any of config files for '{file_names}' found in '{config_folder}' folder".format(
-            file_names=config_name, config_folder=config_folder))
+        raise OSError(f"No any of config files for '{config_name}' found in '{config_folder}' folder")
     if len(existed_paths) > 1:
-        raise EnvironmentError(
-            "Found more than one config file for '{config_name}' found in '{config_folder}': {existed_paths}".format(
-                config_name=config_name,
-                config_folder=config_folder,
-                existed_paths=existed_paths))
+        raise OSError(
+            f"Found more than one config file for '{config_name}' found in '{config_folder}': {existed_paths}"
+        )
 
     return existed_paths[0]
 
@@ -58,28 +51,30 @@ def _read_config_file(path_to_file):
 
 
 def _get_environment_label_from_os(available_config_environments):
-    environment_value = os.environ.get('ENV') or os.environ.get('ENVIRONMENT')
+    environment_value = os.environ.get("ENV") or os.environ.get("ENVIRONMENT")
 
     if environment_value:
         return environment_value.lower()
     else:
-        raise EnvironmentError("Current environment for application does not set. To set environment, set one of the "
-                               "available environments ({available_environments}) to ENV or ENVIRONMENT system "
-                               "variable or provide it directly to the 'load' function."
-                               .format(available_environments=available_config_environments))
+        raise OSError(
+            "Current environment for application does not set. To set environment, set one of the "
+            f"available environments ({available_config_environments}) to ENV or ENVIRONMENT system "
+            "variable or provide it directly to the 'load' function."
+        )
 
 
 def _normalize_environment_label(label, available_config_environments):
     if label in DEV_SHORTCUTS_LIST:
-        label = 'development'
+        label = "development"
 
     if label in PRODUCTION_SHORTCUTS_LIST:
-        label = 'production'
+        label = "production"
 
     if label not in available_config_environments:
-        raise EnvironmentError("There is no configuration for given environment '{label}'. Please, provide "
-                               "configuration section for this environment in config file "
-                               .format(label=label))
+        raise OSError(
+            f"There is no configuration for given environment '{label}'. Please, provide "
+            "configuration section for this environment in config file "
+        )
 
     return label
 
@@ -87,15 +82,15 @@ def _normalize_environment_label(label, available_config_environments):
 def _get_available_config_environments_list(config):
     available_config_environments_list = list(config)
 
-    if 'default' in available_config_environments_list:
-        available_config_environments_list.remove('default')
+    if "default" in available_config_environments_list:
+        available_config_environments_list.remove("default")
 
     return available_config_environments_list
 
 
 def _get_file_extensions(path_to_file):
     file_name = os.path.basename(path_to_file)
-    return file_name.split('.')[1:]
+    return file_name.split(".")[1:]
 
 
 def get_handler(extension):
@@ -119,7 +114,7 @@ def _load_config_by_name(configuration, config_folder, context):
     return _load_config_from_file(path_to_config_file, context)
 
 
-def load(configuration='application', environment=None, folder=None, context=None):
+def load(configuration="application", environment=None, folder=None, context=None):
     """
     :param configuration: name of configuration file to load. Could use names without extensions
     :param environment: environment, that should be load from config file. 'production', for example
@@ -135,7 +130,7 @@ def load(configuration='application', environment=None, folder=None, context=Non
     environment_label = environment or _get_environment_label_from_os(available_config_environments)
     environment_label = _normalize_environment_label(environment_label, available_config_environments)
 
-    current_configuration = {'environment': environment_label}
+    current_configuration = {"environment": environment_label}
 
     current_configuration.update(config[environment_label])
     return current_configuration

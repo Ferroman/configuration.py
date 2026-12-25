@@ -1,8 +1,8 @@
 import os
-import sys
 import shutil
+import sys
 
-TMP_FOLDER = 'tmp'
+TMP_FOLDER = "tmp"
 
 
 sys.dont_write_bytecode = True
@@ -14,7 +14,7 @@ def before_scenario(context, scenario):
 
     context.TMP_FOLDER = TMP_FOLDER
 
-    os.environ['ENV'] = os.environ['ENVIRONMENT'] = ''
+    os.environ["ENV"] = os.environ["ENVIRONMENT"] = ""
 
 
 def after_scenario(context, scenario):
