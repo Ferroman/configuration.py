@@ -96,6 +96,11 @@ development:
 
 ## Examples
 
+Runnable examples live in [`examples/`](examples/): the basic setup, a named config in its own folder,
+templates, and defaults shared between environments. CI runs every one of them.
+
+The snippets below show how to plug the loaded config into common frameworks.
+
 ### Django 
 
 #### Database 

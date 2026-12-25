@@ -1,0 +1,18 @@
+# "default" is not an environment: load() never returns it on its own.
+# YAML anchors (&default) and merge keys (<<: *default) share its values.
+default: &default
+  timeout: 30
+  retries: 3
+  debug: false
+
+production:
+  <<: *default
+  retries: 5
+
+development:
+  <<: *default
+  debug: true
+
+test:
+  <<: *default
+  timeout: 1

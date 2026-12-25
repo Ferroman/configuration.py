@@ -1,6 +1,6 @@
-.PHONY: all lint format test unittests acceptance-tests build help
+.PHONY: all lint format test unittests acceptance-tests examples build help
 
-all: lint test
+all: lint test examples
 
 lint: ## Check lint and formatting
 	uv run ruff check .
@@ -17,6 +17,12 @@ unittests: ## Run unit tests
 
 acceptance-tests: ## Run acceptance tests
 	uv run behave --tags=~@skip --format=progress configuration_py/tests/acceptance/
+
+examples: ## Run every example in examples/
+	cd examples/basic && ENV=development uv run python main.py
+	cd examples/named-config && uv run python main.py
+	cd examples/templates && LOG_FILE=/var/log/app.log uv run python main.py
+	cd examples/shared-defaults && uv run python main.py
 
 build: ## Build sdist and wheel into dist/
 	uv build

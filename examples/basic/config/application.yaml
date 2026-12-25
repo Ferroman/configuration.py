@@ -1,0 +1,6 @@
+production:
+  debug: false
+  log_level: warning
+development:
+  debug: true
+  log_level: debug

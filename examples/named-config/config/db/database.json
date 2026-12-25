@@ -1,0 +1,4 @@
+{
+  "production": {"host": "db.internal", "port": 5432, "name": "app"},
+  "test": {"host": "localhost", "port": 5432, "name": "app_test"}
+}
