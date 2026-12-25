@@ -38,7 +38,7 @@ def _find_existing_config_file(config_name, config_folder):
 def _get_path_to_config_file(config_name, config_folder):
     existed_paths = list(_find_existing_config_file(config_name, config_folder))
 
-    if len(existed_paths) == 0:
+    if not existed_paths:
         raise IOError("No any of config files for '{file_names}' found in '{config_folder}' folder".format(
             file_names=config_name, config_folder=config_folder))
     if len(existed_paths) > 1:
