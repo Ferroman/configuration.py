@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "configuration.py"
-version = "0.8.3"
+version = "1.0.0"
 description = "Easy config management for python applications"
 readme = "README.md"
 license = "MIT"
