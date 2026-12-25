@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "86efc92f0da676ec0b6e6cad0b6aca52c9fe236c",
+  "include-component-in-tag": false,
+  "packages": {
+    ".": {
+      "release-type": "python",
+      "package-name": "configuration.py",
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}
