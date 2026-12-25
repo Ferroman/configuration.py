@@ -1,6 +1,5 @@
 import os
 
-import sure  # noqa: F401  (adds the .should assertions)
 from behave import *
 
 import configuration_py
@@ -34,7 +33,7 @@ def step_impl(context, config_name, folder):
 
 @then('"{environment}" configuration loaded')
 def step_impl(context, environment):
-    (context.app_config.get("environment")).should.be.equal(environment)
+    assert context.app_config.get("environment") == environment, context.app_config
 
 
 @when('we load "{config_name}" config from folder "{folder}" with "{environment}" environment')
@@ -46,4 +45,4 @@ def step_impl(context, config_name, folder, environment):
 
 @step("it should looks like dictionary")
 def step_impl(context):
-    context.app_config.should.be.a("dict")
+    assert isinstance(context.app_config, dict), type(context.app_config)

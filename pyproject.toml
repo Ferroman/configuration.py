@@ -29,7 +29,7 @@ Homepage = "https://github.com/Ferroman/configuration.py"
 Changelog = "https://github.com/Ferroman/configuration.py/blob/master/CHANGELOG.md"
 
 [dependency-groups]
-test = ["pytest>=8", "behave>=1.3", "sure>=2"]
+test = ["pytest>=8", "behave>=1.3"]
 lint = ["ruff>=0.17"]
 dev = [{ include-group = "test" }, { include-group = "lint" }]
 

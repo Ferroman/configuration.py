@@ -1,6 +1,5 @@
 import ast
 
-import sure  # noqa: F401  (adds the .should assertions)
 from behave import *
 
 import configuration_py
@@ -19,4 +18,4 @@ def step_impl(context, config_file, folder):
 @step('"{key}" is set to "{value}"')
 def step_impl(context, key, value):
     value_string_representation = str(context.app_config.get(key))
-    value_string_representation.should.be.equal(value)
+    assert value_string_representation == value, (value_string_representation, value)

@@ -350,7 +350,7 @@ Want to contribute? Great!
 ## Development
 
 The project uses [uv](https://docs.astral.sh/uv/). Unit tests run with [pytest](https://docs.pytest.org/),
-acceptance tests with [behave](https://behave.readthedocs.io/) and [sure](https://sure.readthedocs.io/),
+acceptance tests with [behave](https://behave.readthedocs.io/),
 lint and formatting with [ruff](https://docs.astral.sh/ruff/).
 
 > make lint
