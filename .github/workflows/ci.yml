@@ -45,4 +45,4 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - run: make test
+      - run: make test examples
