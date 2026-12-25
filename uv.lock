@@ -30,7 +30,7 @@ wheels = [
 
 [[package]]
 name = "configuration-py"
-version = "0.8.3"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "pyyaml" },
